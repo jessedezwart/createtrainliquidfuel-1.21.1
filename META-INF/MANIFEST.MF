@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Specification-Title: Create
+Specification-Vendor: simibubi
+Specification-Version: 6.0.8
+Implementation-Title: Create
+Implementation-Version: 6.0.8
+Implementation-Vendor: simibubi
+Implementation-Timestamp: 2025-11-02T16:12:44+0000
+Timestampe: 1762099964146
+Built-On-Java: 21.0.9+10-LTS (Eclipse Adoptium)
+Built-On-Minecraft: 1.21.1
+MixinConfigs: create.mixins.json
+Git-Hash: 5f1b407a97467157e7a0da0c560c7d1d5f378929
+

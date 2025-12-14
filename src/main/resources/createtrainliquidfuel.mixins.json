@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nl.slappez.createtrainliquidfuel.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "createtrainliquidfuel.refmap.json",
+  "mixins": [
+    "TrainFuelMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
