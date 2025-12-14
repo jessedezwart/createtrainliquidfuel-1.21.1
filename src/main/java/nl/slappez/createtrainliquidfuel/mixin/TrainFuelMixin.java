@@ -2,6 +2,7 @@ package nl.slappez.createtrainliquidfuel.mixin;
 
 import com.simibubi.create.content.trains.entity.Carriage;
 import com.simibubi.create.content.trains.entity.Train;
+import nl.slappez.createtrainliquidfuel.Config;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -17,8 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Train.class)
 @SuppressWarnings({ "deprecation" })
 public class TrainFuelMixin {
-    // Burn time per lava bucket (vanilla furnace uses 20000 ticks)
-    private static final int LAVA_BUCKET_BURN_TICKS = 20000;
     private static final ResourceLocation LAVA_ID = ResourceLocation.parse("minecraft:lava");
 
     @Inject(method = "burnFuel", at = @At("TAIL"))
@@ -41,11 +40,12 @@ public class TrainFuelMixin {
                 var key = fs.getFluid().builtInRegistryHolder().key().location();
                 if (!LAVA_ID.equals(key))
                     continue;
-                // Attempt to drain 1000 mB
-                FluidStack drained = fluids.drain(new FluidStack(fs.getFluid(), 1000),
+                int drainMb = Config.LAVA_BUCKET_DRAIN_MB.get();
+                // Attempt to drain configured amount (default 1000 mB)
+                FluidStack drained = fluids.drain(new FluidStack(fs.getFluid(), drainMb),
                         IFluidHandler.FluidAction.EXECUTE);
-                if (!drained.isEmpty() && drained.getAmount() == 1000) {
-                    self.fuelTicks += LAVA_BUCKET_BURN_TICKS;
+                if (!drained.isEmpty() && drained.getAmount() == drainMb) {
+                    self.fuelTicks += Config.LAVA_BUCKET_BURN_TICKS.get();
                     return; // consumed one bucket, stop
                 }
             }
